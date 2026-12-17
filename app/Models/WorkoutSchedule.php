@@ -10,6 +10,8 @@ class WorkoutSchedule extends Model
     protected $fillable = [
         'day',
         'category',
-        'description'
+        'description',
+        'status_nikah',
+        'kondisi'
     ];
 }

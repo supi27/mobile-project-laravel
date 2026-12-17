@@ -21,12 +21,14 @@ class WorkoutScheduleController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'day' => 'required|string|max:255',
             'category' => 'required|string|max:255',
-            'description' =>'nullable|string'
+            'description' => 'nullable|string',
+            'status_nikah' => 'required|in:menikah,belum menikah',
+            'kondisi' => 'required|in:baik,sangat baik',
         ]);
-        return WorkoutSchedule::create($request->all());
+        return WorkoutSchedule::create($validated);
     }
 
     /**
@@ -43,12 +45,14 @@ class WorkoutScheduleController extends Controller
     public function update(Request $request, int $id)
     {
         $schedule = WorkoutSchedule::findOrFail($id);
-        $request->validate([
+        $validated = $request->validate([
             'day' => 'sometimes|required|string|max:255',
             'category' => 'sometimes|required|string|max:255',
-            'description' => 'sometimes|nullable|string'
+            'description' => 'sometimes|nullable|string',
+            'status_nikah' => 'sometimes|required|in:menikah,belum menikah',
+            'kondisi' => 'sometimes|required|in:baik,sangat baik',
         ]);
-        $schedule->update($request->all());
+        $schedule->update($validated);
         return $schedule;
     }
 
